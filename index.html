@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一个简单直观的闲鱼卖货利润计算器">
+  <title>闲鱼卖货利润计算器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">小卖家工具</p>
+      <h1>闲鱼卖货利润计算器</h1>
+      <p class="intro">别只看售价。把进货、运费、平台费和售后损耗一起算清楚。</p>
+    </header>
+
+    <section class="calculator" aria-label="利润计算器">
+      <div class="fields">
+        <label>
+          售价（元）
+          <input id="salePrice" type="number" min="0" step="0.01" value="99">
+        </label>
+        <label>
+          进货成本（元）
+          <input id="purchaseCost" type="number" min="0" step="0.01" value="50">
+        </label>
+        <label>
+          运费与包装（元）
+          <input id="shippingCost" type="number" min="0" step="0.01" value="8">
+        </label>
+        <label>
+          平台费率（%）
+          <input id="platformRate" type="number" min="0" max="100" step="0.01" value="0">
+        </label>
+        <label>
+          预计售后损耗（元）
+          <input id="lossCost" type="number" min="0" step="0.01" value="3">
+        </label>
+        <label>
+          每月预计销量（件）
+          <input id="monthlySales" type="number" min="0" step="1" value="20">
+        </label>
+      </div>
+
+      <div class="results" aria-live="polite">
+        <article class="primary-result">
+          <span>每单净利润</span>
+          <strong id="netProfit">¥38.00</strong>
+        </article>
+        <div class="result-grid">
+          <article>
+            <span>利润率</span>
+            <strong id="profitMargin">38.38%</strong>
+          </article>
+          <article>
+            <span>平台费用</span>
+            <strong id="platformFee">¥0.00</strong>
+          </article>
+          <article>
+            <span>每月预计利润</span>
+            <strong id="monthlyProfit">¥760.00</strong>
+          </article>
+          <article>
+            <span>保本售价</span>
+            <strong id="breakEvenPrice">¥61.00</strong>
+          </article>
+        </div>
+        <p id="advice" class="advice">利润空间不错，可以小批量测试市场。</p>
+      </div>
+    </section>
+
+    <footer>数据仅供经营测算，请按实际平台规则和成本调整。</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
